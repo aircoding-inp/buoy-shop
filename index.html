@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>浮标</title>
-<meta name="description" content="游戏里的收集助手">
+<meta name="description" content="游戏里的全收集指引">
 <meta name="theme-color" content="#12181c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='.4' y='.4' width='23.2' height='23.2' rx='4.6' fill='%23141b20'/%3E%3Cpath d='M9.8 4.8h7.4V10h-5.8v7.4H9.8z' fill='%23f0cd84'/%3E%3Cellipse cx='10.6' cy='17.4' rx='5.45' ry='2.05' fill='none' stroke='%23f0cd84' stroke-width='1.4'/%3E%3C/svg%3E">
 <style>
@@ -40,6 +40,18 @@ h1{display:flex;align-items:center;gap:22px;font-size:clamp(56px,7vw,96px);line-
  .foot{grid-row:3;align-self:end;padding-bottom:24px}
 }
 @media (max-width:820px),(hover:none) and (pointer:coarse){#of .pc{display:inline}#of .v{display:none}}
+/* Only when the list has a program for phones: two buttons, the gold one is for what the page is open on. */
+.say{display:grid;grid-template-columns:max-content max-content;column-gap:20px;justify-content:start}h1,.what{grid-column:1/-1}
+#get{grid-area:3/1}#of{grid-area:4/1;width:0;min-width:100%}#apk{grid-area:3/2}#ofapk{grid-area:4/2;margin-top:16px;color:var(--dim)}
+#apk i{font-style:normal;font-size:13px;font-weight:400;opacity:.75}
+#apk{background:#ffffff17;color:var(--ink)}#apk:hover{background:#ffffff24;filter:none}
+@media (min-width:821px) and (max-width:1180px){.say{grid-template-columns:max-content}#apk{grid-area:5/1;margin-top:18px}#ofapk{grid-area:6/1}}
+@media (max-width:820px),(hover:none) and (pointer:coarse){
+ .say{grid-template-columns:minmax(0,1fr)}
+ #apk{grid-area:3/1;background:var(--gold);color:#2b2206}#apk:hover{background:var(--gold)}#ofapk{grid-area:4/1;margin-top:12px}
+ #get{grid-area:5/1;margin-top:20px;background:#ffffff17;color:var(--ink)}#of{grid-area:6/1;margin-top:12px}
+}
+@media (max-width:820px){#page{grid-template-rows:33vh auto 1fr;grid-template-rows:33svh auto 1fr}#map{height:41vh;height:41svh}.what{margin-bottom:22px}.get{height:60px}.say{padding-bottom:24px}}
 </style>
 </head>
 <body>
@@ -50,9 +62,11 @@ h1{display:flex;align-items:center;gap:22px;font-size:clamp(56px,7vw,96px);line-
  </div>
  <main class="say">
   <h1><svg viewBox="4.3 4.8 13 15.4" aria-hidden="true"><path d="M9.8 4.8h7.4V10h-5.8v7.4H9.8z" fill="#f0cd84"/><ellipse cx="10.6" cy="17.4" rx="5.45" ry="2.05" fill="none" stroke="#f0cd84" stroke-width="1.4"/></svg>浮标</h1>
-  <p class="what">收集助手<span id="game"></span></p>
-  <a class="get" id="get" href="buoy/0.3.0/buoy-0.3.0-windows-x64.zip" download>下载 Windows 版</a>
-  <p id="of"><span class="v">免费 · 0.3.0 · 6.1 MB</span><span class="pc">用电脑打开 buoy-shop.pages.dev</span></p>
+  <p class="what">全收集指引<span id="game"></span></p>
+  <a class="get" id="get" href="buoy/0.3.1/buoy-0.3.1-windows-x64.zip" download>下载 Windows 版</a>
+  <p id="of"><span class="v">免费 · 0.3.1 · 6.3 MB</span><span class="pc">用电脑打开 buoy-shop.pages.dev</span></p>
+  <a class="get" id="apk" href="phone/0.3.1/buoy-0.3.1-android.apk" download>下载安卓版<i>测试版</i></a>
+  <p id="ofapk">免费 · 0.3.1 · 11.2 MB</p>
  </main>
  <footer class="foot">
   <span>QQ 群 1134761752</span><a href="https://github.com/aircoding-inp/buoy">GitHub</a>
@@ -78,6 +92,9 @@ function step(t){
 draw();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(step);
 // The games of the shop, one at a time.
 const games=[["白银之城", 0], ["原神", 1], ["崩坏：星穹铁道", 1], ["鸣潮", 1], ["明日方舟：终末地", 1], ["无限暖暖", 1]];let g=0;
+// On a phone only the games that the program knows there. WeChat stops a package that is fetched inside of it.
+if(matchMedia('(max-width:820px),(hover:none) and (pointer:coarse)').matches)games.splice(0,games.length,...[["白银之城", 0]]);
+if(/MicroMessenger/i.test(navigator.userAgent))$('apk').onclick=e=>{e.preventDefault();$('ofapk').textContent='点右上角，用浏览器打开'};
 const game=()=>{$('game').innerHTML=games[g][0]+(games[g][1]?'<i>测试版</i>':'');$('game').style.opacity=1;g=(g+1)%games.length};
 game();setInterval(()=>{$('game').style.opacity=0;setTimeout(game,300)},2600);
 // What somebody needs who has just clicked, and nobody before.
