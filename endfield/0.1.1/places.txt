@@ -1,3 +1,0 @@
-tree.json	map/tree
-map01.json	map/mark/list?mapId=map01
-map02.json	map/mark/list?mapId=map02
