@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>浮标 Buoy</title>
+<meta name="description" content="盖在游戏上面的收集助手。完全免费，禁止售卖。">
+<meta name="theme-color" content="#FFD02E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M42 24V16q0-9 8-9t8 9v8z' fill='%23FFF1A8' stroke='%23101A3A' stroke-width='6'/%3E%3Ccircle cx='50' cy='58' r='35' fill='%23FF7A1A' stroke='%23101A3A' stroke-width='6'/%3E%3Cpath d='M18 68q32 9 64 0-3 11-12 17-20 7-40 0-9-6-12-17z' fill='%23fff'/%3E%3Ccircle cx='38' cy='52' r='6' fill='%23101A3A'/%3E%3Ccircle cx='62' cy='52' r='6' fill='%23101A3A'/%3E%3C/svg%3E">
+<style>
+/* The avatar's picture, as wide as the page: the flag Kilo, yellow and blue, the buoy, the sea. Only fonts that are installed. */
+:root{--yellow:#FFD02E;--blue:#1D4ED8;--ink:#101A3A;--sea:#2FC4F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--ink);font:17px/1.65 "Microsoft YaHei UI","PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+.top{position:relative;min-height:max(480px,62vh);display:flex;align-items:center}
+.sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,var(--yellow) 50%,var(--blue) 50%)}
+.buoy{position:absolute;left:75%;bottom:-6px;height:min(86%,520px);translate:-50% 0;overflow:visible}
+.buoy g.all{transform-origin:500px 900px;animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:rotate(-7deg)}to{transform:rotate(3deg) translateY(14px)}}
+.wave{position:absolute;inset:auto 0 -1px;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='64'%3E%3Cpath d='M0 24q55-46 110 0t110 0v40H0z' fill='%23fff'/%3E%3Cpath d='M0 40q55-46 110 0t110 0v24H0z' fill='%232FC4F5'/%3E%3C/svg%3E") 50% 0 repeat-x}
+.in{width:100%;max-width:1120px;margin:0 auto;padding:0 40px}
+.say{position:relative;padding-bottom:64px}.say>*{max-width:430px}
+h1{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:.04em}
+.what{font-size:20px;margin:14px 0 28px}
+.get{display:flex;align-items:center;justify-content:center;width:300px;max-width:100%;height:68px;border-radius:16px;background:var(--ink);color:#fff;font-size:24px;font-weight:700;text-decoration:none;transition:background .15s}
+.get:hover{background:#25336b}.get:active{translate:0 1px}
+.of{margin-top:14px;font-size:16px}
+.pc{display:none}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:36px 80px;padding-top:28px;padding-bottom:28px}
+h2{font-size:17px;font-weight:700}
+.games b{display:block;font-size:30px;line-height:1.35}
+.games p{margin-top:12px;display:grid;grid-template-columns:auto 1fr;align-items:start}.games i{font-style:normal;font-size:14px;font-weight:700;border:2px solid;border-radius:6px;padding:0 7px;margin:1px 12px 0 0;white-space:nowrap}
+.games em{font-style:normal}.games span{white-space:nowrap}p{text-wrap:pretty}
+.note+.note{margin-top:18px}
+footer{border-top:2px solid var(--ink);padding-top:16px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:6px 40px}
+@media (max-width:760px){
+ .top{display:block;min-height:0}
+ .sky{position:relative;height:min(38vh,300px)}
+ .buoy{left:50%;height:94%}
+ .in{padding-left:24px;padding-right:24px}
+ .say{padding-top:4px;padding-bottom:0}.say>*{max-width:none}
+ h1{font-size:56px}.what{font-size:18px;margin:8px 0 20px}
+ .get{width:100%}
+ .more{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:28px}
+}
+@media (max-width:760px),(hover:none) and (pointer:coarse){.pc{display:block;margin-bottom:16px;font-weight:700}}
+@media (prefers-reduced-motion:reduce){.buoy g.all{animation:none;transform:rotate(-7deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="sky" aria-hidden="true">
+  <svg class="buoy" viewBox="170 60 660 840"><g class="all" stroke="#101A3A" stroke-width="24">
+   <clipPath id="ball"><circle cx="500" cy="540" r="300"/></clipPath>
+   <path d="M436 206V160Q436 92 500 92T564 160V206Z" fill="#FFF1A8"/><path d="M470 176V156Q470 134 488 128" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+   <rect x="396" y="200" width="208" height="62" rx="24" fill="#fff"/>
+   <g clip-path="url(#ball)" stroke="none"><rect x="190" y="230" width="620" height="620" fill="#FF7A1A"/><path d="M150 640Q500 730 850 640V760Q500 850 150 760Z" fill="#fff"/></g>
+   <circle cx="500" cy="540" r="300" fill="none"/><path d="M262 470Q286 352 384 300" fill="none" stroke="#fff" stroke-linecap="round" opacity=".85"/>
+   <g transform="translate(500 500)" stroke-width="18"><ellipse cx="-100" rx="62" ry="74" fill="#fff"/><ellipse cx="100" rx="62" ry="74" fill="#fff"/><g stroke="none"><circle cx="-90" cy="6" r="38" fill="#101A3A"/><circle cx="110" cy="6" r="38" fill="#101A3A"/><circle cx="-76" cy="-12" r="14" fill="#fff"/><circle cx="124" cy="-12" r="14" fill="#fff"/><g fill="#FF4D3D" opacity=".8"><ellipse cx="-190" cy="84" rx="32" ry="20"/><ellipse cx="190" cy="84" rx="32" ry="20"/></g></g><path d="M-34 88Q0 128 34 88" fill="none" stroke-linecap="round"/></g>
+  </g></svg>
+  <div class="wave"></div>
+ </div>
+ <div class="in"><div class="say">
+  <h1>浮标</h1>
+  <p class="what">盖在游戏上面的收集助手：指出下一个目标，在小地图上画路径，在大地图上标出没收集的。</p>
+  <p class="pc">在 Windows 电脑上运行。用电脑打开 buoy-shop.pages.dev 下载。</p>
+  <a class="get" href="buoy/0.2.5/buoy-0.2.5-windows-x64.zip" download>下载 Windows 版</a>
+  <p class="of">0.2.5　6.1 MB　<b>完全免费，禁止售卖</b></p>
+ </div></div>
+</header>
+<main class="in more">
+ <section class="games"><h2>支持的游戏</h2><b>白银之城</b><p><i>测试版</i><em><span>原神</span>、<span>崩坏：星穹铁道</span>、<span>鸣潮</span>、<span>明日方舟：终末地</span>、<span>无限暖暖</span></em></p></section>
+ <section>
+  <div class="note"><h2>Windows 拦下它时</h2><p>程序没有数字签名。点「更多信息」→「仍要运行」。</p></div>
+  <div class="note"><h2>第三方工具</h2><p>和游戏官方无关。国服公告禁止使用第三方辅助工具，会不会被处罚，不知道。</p></div>
+ </section>
+</main>
+<div class="in"><footer><span>QQ 群 <b>1134761752</b></span><a href="https://github.com/aircoding-inp/buoy">GitHub</a></footer></div>
+</body>
+</html>
