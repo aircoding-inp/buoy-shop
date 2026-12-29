@@ -5,78 +5,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>浮标 Buoy</title>
 <meta name="description" content="盖在游戏上面的收集助手。完全免费，禁止售卖。">
-<meta name="theme-color" content="#FFD02E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M42 24V16q0-9 8-9t8 9v8z' fill='%23FFF1A8' stroke='%23101A3A' stroke-width='6'/%3E%3Ccircle cx='50' cy='58' r='35' fill='%23FF7A1A' stroke='%23101A3A' stroke-width='6'/%3E%3Cpath d='M18 68q32 9 64 0-3 11-12 17-20 7-40 0-9-6-12-17z' fill='%23fff'/%3E%3Ccircle cx='38' cy='52' r='6' fill='%23101A3A'/%3E%3Ccircle cx='62' cy='52' r='6' fill='%23101A3A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#141b20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='.4' y='.4' width='23.2' height='23.2' rx='4.6' fill='%23141b20'/%3E%3Cpath d='M9.8 4.8h7.4V10h-5.8v7.4H9.8z' fill='%23f0cd84'/%3E%3Cellipse cx='10.6' cy='17.4' rx='5.45' ry='2.05' fill='none' stroke='%23f0cd84' stroke-width='1.4'/%3E%3C/svg%3E">
 <style>
-/* The avatar's picture, as wide as the page: the flag Kilo, yellow and blue, the buoy, the sea. Only fonts that are installed. */
-:root{--yellow:#FFD02E;--blue:#1D4ED8;--ink:#101A3A;--sea:#2FC4F5}
+/* As the program's window: one dark ground, one gold thing to do, three sizes of text. Only fonts that are installed. */
+:root{color-scheme:dark;--bg:#141b20;--ink:#eef1f3;--dim:#9aa7b0;--line:#2a343b;--accent:#f0cd84}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--sea);color:var(--ink);font:17px/1.65 "Microsoft YaHei UI","PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
-.top{position:relative;min-height:max(480px,62vh);display:flex;align-items:center}
-.sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,var(--yellow) 50%,var(--blue) 50%)}
-.buoy{position:absolute;left:75%;bottom:-6px;height:min(86%,520px);translate:-50% 0;overflow:visible}
-.buoy g.all{transform-origin:500px 900px;animation:bob 5s ease-in-out infinite alternate}
-@keyframes bob{from{transform:rotate(-7deg)}to{transform:rotate(3deg) translateY(14px)}}
-.wave{position:absolute;inset:auto 0 -1px;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='64'%3E%3Cpath d='M0 24q55-46 110 0t110 0v40H0z' fill='%23fff'/%3E%3Cpath d='M0 40q55-46 110 0t110 0v24H0z' fill='%232FC4F5'/%3E%3C/svg%3E") 50% 0 repeat-x}
-.in{width:100%;max-width:1120px;margin:0 auto;padding:0 40px}
-.say{position:relative;padding-bottom:64px}.say>*{max-width:430px}
-h1{font-size:84px;line-height:1.1;font-weight:800;letter-spacing:.04em}
-.what{font-size:20px;margin:14px 0 28px}
-.get{display:flex;align-items:center;justify-content:center;width:300px;max-width:100%;height:68px;border-radius:16px;background:var(--ink);color:#fff;font-size:24px;font-weight:700;text-decoration:none;transition:background .15s}
-.get:hover{background:#25336b}.get:active{translate:0 1px}
-.of{margin-top:14px;font-size:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Microsoft YaHei UI","PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC",system-ui,sans-serif;-webkit-text-size-adjust:100%;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.in{width:100%;max-width:1160px;margin:0 auto;padding:0 40px}
+.top{position:relative;flex:1;min-height:460px;display:flex;align-items:center;overflow:hidden}
+.map{position:absolute;right:0;top:0;width:66%;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.say{position:relative;padding:56px 0}.say>*{max-width:460px}
+h1{font-size:60px;line-height:1.15;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:18px}h1 svg{height:62px}
+.what{font-size:19px;color:#c9d1d7;margin-bottom:32px}
+.get{display:flex;align-items:center;justify-content:center;width:260px;height:60px;border-radius:10px;background:var(--accent);color:#2b2206;font-size:20px;font-weight:700;text-decoration:none;transition:filter .15s}
+.get:hover{filter:brightness(1.08)}.get:active{translate:0 1px}
+.of{margin-top:16px;color:var(--dim)}
 .pc{display:none}
-.more{display:grid;grid-template-columns:1fr 1fr;gap:36px 80px;padding-top:28px;padding-bottom:28px}
-h2{font-size:17px;font-weight:700}
-.games b{display:block;font-size:30px;line-height:1.35}
-.games p{margin-top:12px;display:grid;grid-template-columns:auto 1fr;align-items:start}.games i{font-style:normal;font-size:14px;font-weight:700;border:2px solid;border-radius:6px;padding:0 7px;margin:1px 12px 0 0;white-space:nowrap}
-.games em{font-style:normal}.games span{white-space:nowrap}p{text-wrap:pretty}
-.note+.note{margin-top:18px}
-footer{border-top:2px solid var(--ink);padding-top:16px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:6px 40px}
-@media (max-width:760px){
- .top{display:block;min-height:0}
- .sky{position:relative;height:min(38vh,300px)}
- .buoy{left:50%;height:94%}
- .in{padding-left:24px;padding-right:24px}
- .say{padding-top:4px;padding-bottom:0}.say>*{max-width:none}
- h1{font-size:56px}.what{font-size:18px;margin:8px 0 20px}
- .get{width:100%}
- .more{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:28px}
+.more{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:32px 56px;padding-top:32px;padding-bottom:36px;color:var(--dim)}
+.line{border-top:1px solid var(--line)}
+h2{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.pc span,.games span{white-space:nowrap}.games b{color:var(--ink);font-weight:400}
+footer.in{display:flex;flex-wrap:wrap;gap:4px 32px;padding-top:16px;padding-bottom:18px;color:var(--dim);font-size:15px}
+footer a:hover{color:var(--ink)}
+@media (max-width:820px){
+ .in{padding:0 24px}
+ .top{display:block;min-height:0;flex:none}
+ .map{width:100%;height:300px;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+ .say{padding:252px 0 32px}.say>*{max-width:none}
+ h1{font-size:46px;gap:14px;margin-bottom:12px}h1 svg{height:48px}
+ .what{font-size:17px;margin-bottom:24px}.get{width:100%}
+ .more{grid-template-columns:1fr;gap:22px;padding-top:26px;padding-bottom:28px}
 }
-@media (max-width:760px),(hover:none) and (pointer:coarse){.pc{display:block;margin-bottom:16px;font-weight:700}}
-@media (prefers-reduced-motion:reduce){.buoy g.all{animation:none;transform:rotate(-7deg)}}
+@media (max-width:820px),(hover:none) and (pointer:coarse){.pc{display:block;margin-bottom:16px}}
 </style>
 </head>
 <body>
 <header class="top">
- <div class="sky" aria-hidden="true">
-  <svg class="buoy" viewBox="170 60 660 840"><g class="all" stroke="#101A3A" stroke-width="24">
-   <clipPath id="ball"><circle cx="500" cy="540" r="300"/></clipPath>
-   <path d="M436 206V160Q436 92 500 92T564 160V206Z" fill="#FFF1A8"/><path d="M470 176V156Q470 134 488 128" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
-   <rect x="396" y="200" width="208" height="62" rx="24" fill="#fff"/>
-   <g clip-path="url(#ball)" stroke="none"><rect x="190" y="230" width="620" height="620" fill="#FF7A1A"/><path d="M150 640Q500 730 850 640V760Q500 850 150 760Z" fill="#fff"/></g>
-   <circle cx="500" cy="540" r="300" fill="none"/><path d="M262 470Q286 352 384 300" fill="none" stroke="#fff" stroke-linecap="round" opacity=".85"/>
-   <g transform="translate(500 500)" stroke-width="18"><ellipse cx="-100" rx="62" ry="74" fill="#fff"/><ellipse cx="100" rx="62" ry="74" fill="#fff"/><g stroke="none"><circle cx="-90" cy="6" r="38" fill="#101A3A"/><circle cx="110" cy="6" r="38" fill="#101A3A"/><circle cx="-76" cy="-12" r="14" fill="#fff"/><circle cx="124" cy="-12" r="14" fill="#fff"/><g fill="#FF4D3D" opacity=".8"><ellipse cx="-190" cy="84" rx="32" ry="20"/><ellipse cx="190" cy="84" rx="32" ry="20"/></g></g><path d="M-34 88Q0 128 34 88" fill="none" stroke-linecap="round"/></g>
-  </g></svg>
-  <div class="wave"></div>
- </div>
+ <svg class="map" viewBox="0 0 960 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff"><path opacity=".1" d="M910 0Q924 17 933 27Q941 36 951 45L960 54M878 0Q898 24 905 32Q912 41 920 50Q929 60 938 71Q948 82 954 88L960 95M960 359Q924 359 912 362Q900 365 888 369Q876 374 864 382Q852 391 845 399Q838 408 832 420Q826 432 821 450Q816 468 814 480Q813 492 812 510Q811 528 813 544Q816 559 828 566Q840 573 853 568Q865 564 877 558Q888 551 900 543Q912 535 924 527Q936 519 947 511Q957 504 959 503L960 502M0 653Q22 672 29 683Q36 693 41 707L46 720M846 0Q864 17 873 27Q881 36 891 47Q900 58 906 66Q912 73 921 85Q929 96 938 108Q946 120 953 131L960 142M960 285Q936 298 924 304Q912 309 900 315Q888 320 876 326Q864 331 852 338Q840 345 831 352Q822 360 814 372Q806 384 802 396Q798 408 795 420Q792 432 788 450Q785 468 782 480Q780 492 775 510Q771 528 767 540Q763 552 759 564Q755 576 749 591Q744 606 740 621Q736 636 734 654Q733 672 735 690Q737 708 738 714L739 720M960 553Q936 570 926 579Q915 588 908 596Q900 604 892 614Q883 624 876 636Q868 648 862 660Q856 672 851 684Q847 696 844 708L841 720M0 592Q24 608 32 616Q40 624 49 636Q58 648 64 660Q69 672 73 684Q77 696 80 708L83 720M551 0Q564 12 576 21Q588 30 600 36Q612 43 624 46Q636 49 648 48Q660 48 678 43Q696 38 708 34Q720 30 732 27Q744 24 762 23Q780 22 792 26Q804 29 816 35Q828 42 839 51Q851 60 857 67Q864 74 872 85Q881 96 888 108Q895 120 900 132Q905 144 908 162Q911 180 906 198Q902 216 895 226Q888 236 879 244Q870 252 860 258Q851 264 837 270Q824 276 809 282Q794 288 784 294Q773 300 765 310Q756 321 752 334Q749 348 748 366Q747 384 747 402Q746 420 745 433Q744 446 741 463Q737 480 733 492Q729 504 724 516Q718 528 710 540Q702 552 693 563Q684 575 678 582Q672 589 664 601Q657 612 652 624Q648 636 646 654Q645 672 645 690Q644 708 644 714L644 720M0 469Q24 483 36 489Q48 496 60 503Q72 511 83 519Q95 528 101 535Q108 542 115 553Q123 564 128 576Q133 588 136 606Q140 624 142 641Q144 657 145 671Q146 684 148 702L149 720M500 0Q516 20 523 28Q530 36 541 47Q552 59 560 65Q567 72 578 79Q588 87 600 93Q612 99 630 101Q648 103 660 99Q672 94 684 87Q696 80 708 73Q720 66 732 60Q744 55 762 53Q780 50 797 55Q813 60 823 66Q832 72 842 82Q852 91 858 100Q865 108 871 120Q877 132 880 150Q884 168 880 184Q876 200 870 209Q864 218 852 227Q840 236 828 241Q816 246 804 250Q792 253 774 257Q756 261 744 266Q732 272 726 281Q720 291 718 307Q716 324 718 341Q720 359 722 371Q723 384 725 402Q726 420 725 438Q723 456 720 468Q718 480 713 492Q708 504 700 516Q693 528 682 540Q672 552 666 558Q659 564 648 576Q636 587 630 596Q624 605 620 620Q616 636 616 654Q617 672 618 690Q618 708 618 714L617 720M0 431Q21 444 32 450Q43 456 56 462Q69 468 82 474Q96 480 107 486Q118 492 127 498Q136 504 146 513Q156 522 163 531Q170 540 176 552Q181 564 184 582Q187 600 187 618Q186 636 186 654Q185 672 185 690Q186 708 186 714L187 720M451 0Q468 24 474 34Q480 44 486 55Q492 65 498 75Q504 84 514 96Q524 108 532 115Q540 123 552 131Q564 140 576 148Q588 156 597 162Q606 168 615 174Q624 181 636 192Q648 204 654 215Q660 226 664 239Q667 252 670 264Q672 276 676 294Q681 312 684 324Q688 336 692 350Q696 365 700 380Q703 396 705 414Q706 432 704 450Q701 468 697 480Q692 492 684 504Q676 516 668 524Q660 532 648 542Q636 551 626 557Q617 564 608 571Q600 578 593 589Q585 600 584 618Q584 636 586 648Q588 660 591 678Q593 696 593 708L592 720M0 401Q24 419 36 425Q48 432 60 437Q72 442 84 446Q96 451 108 454Q120 458 134 463Q147 468 160 474Q173 480 183 486Q194 492 205 498Q216 505 228 511Q240 516 258 517Q276 518 285 511Q294 504 303 498Q312 491 324 485Q336 478 354 475Q372 472 384 477Q396 482 397 499Q398 516 391 523Q384 531 372 536Q360 542 342 546Q324 549 308 551Q293 552 282 558Q272 564 264 576Q256 588 251 600Q246 612 242 624Q238 636 235 654Q231 672 231 690Q230 708 231 714L232 720M780 83Q768 83 756 88Q744 94 736 101Q728 108 720 120Q712 132 708 144Q704 156 706 169Q708 182 719 193Q729 204 743 209Q756 214 768 216Q780 218 792 217Q804 216 818 210Q831 204 841 192Q851 180 853 168Q855 156 852 144Q850 132 842 120Q834 108 825 100Q816 92 804 87Q792 83 780 83ZM0 90Q12 66 20 57Q28 48 39 42Q51 36 67 34Q84 32 102 34Q120 35 132 37Q144 39 162 42Q180 45 192 47Q204 49 222 54Q240 58 252 62Q264 66 276 73Q288 81 294 89Q300 97 305 115Q310 132 312 144Q313 156 316 174Q318 192 321 204Q325 216 333 228Q341 240 350 246Q360 252 378 258Q396 263 408 265Q420 266 432 265Q444 264 462 259Q480 253 492 250Q504 247 522 247Q540 247 552 252Q564 257 575 267Q586 276 593 284Q600 293 606 302Q612 312 619 324Q626 336 633 348Q639 360 645 372Q650 384 655 400Q660 415 660 430Q661 444 657 456Q652 468 644 478Q636 487 624 494Q612 500 600 502Q588 504 576 502Q564 501 552 494Q540 487 531 478Q522 468 514 456Q506 444 499 435Q492 425 484 417Q475 408 466 402Q456 396 438 392Q420 389 402 391Q384 393 372 396Q360 398 342 402Q324 405 312 408Q300 410 282 412Q264 414 246 415Q228 415 210 415Q192 415 174 416Q156 416 138 415Q120 414 104 411Q87 408 74 403Q60 398 48 391Q36 384 29 378Q22 372 12 360Q2 348 1 346L0 344M451 720Q437 696 440 684Q444 672 456 666Q468 659 480 660Q492 660 504 668Q516 676 522 692Q527 708 525 714L523 720M0 225Q8 192 12 180Q16 168 22 156Q27 144 34 132Q41 120 51 110Q60 100 72 93Q84 85 96 81Q108 78 126 76Q144 74 162 75Q180 77 195 80Q209 84 222 90Q236 96 244 102Q252 109 261 120Q269 132 274 144Q278 156 282 174Q285 192 286 210Q288 228 290 240Q291 252 296 264Q300 276 312 286Q324 297 336 302Q348 308 360 316Q372 324 372 332Q372 339 360 348Q348 357 336 360Q324 363 306 364Q288 366 270 367Q252 369 240 372Q228 375 214 380Q200 384 184 388Q168 392 155 394Q143 396 127 396Q112 396 98 393Q84 391 72 386Q60 381 48 373Q36 364 29 356Q21 348 14 336Q7 324 4 313L0 301M528 317Q516 320 513 334Q509 348 515 360Q521 372 528 384Q535 396 542 408Q549 420 557 430Q564 440 576 448Q588 456 595 456Q602 456 613 444Q624 432 624 426Q624 420 618 404Q612 388 606 378Q600 369 592 358Q584 348 574 337Q564 326 552 320Q540 314 528 317ZM144 103Q132 105 120 109Q108 113 96 120Q84 128 76 136Q67 144 58 156Q49 168 43 180Q36 192 31 204Q25 216 22 228Q18 240 16 258Q14 276 17 294Q20 312 26 324Q31 336 40 346Q48 355 60 363Q72 371 84 375Q96 378 114 379Q132 380 148 376Q163 372 175 366Q188 360 196 354Q205 348 216 336Q228 324 234 314Q240 304 245 290Q250 276 253 264Q255 252 257 234Q259 216 258 198Q257 180 253 168Q250 156 242 144Q234 132 225 125Q216 117 204 112Q192 107 174 104Q156 102 144 103ZM144 161Q132 165 120 172Q108 180 102 186Q95 192 85 204Q74 216 67 227Q60 239 55 251Q51 264 51 282Q50 300 56 312Q62 324 73 333Q84 342 102 344Q120 347 134 342Q149 336 158 328Q168 319 175 310Q181 300 187 288Q193 276 198 258Q204 240 206 228Q208 216 206 202Q204 189 197 178Q190 168 173 163Q156 158 144 161ZM138 201Q132 203 121 209Q110 216 103 222Q96 228 87 240Q78 252 74 264Q69 276 71 289Q72 301 83 313Q94 324 107 325Q120 326 132 319Q144 313 150 305Q156 297 162 283Q168 269 171 255Q173 240 171 225Q168 209 156 204Q144 200 138 201Z"/><path opacity=".2" d="M627 0Q660 5 678 3Q696 1 698 0L700 0M800 0Q823 12 832 18Q840 24 852 35Q864 46 870 53Q877 60 886 72Q896 84 904 96Q912 108 918 119Q924 130 929 143Q935 156 938 168Q941 180 940 198Q939 216 934 228Q929 240 921 250Q912 260 902 268Q892 276 882 282Q871 288 859 294Q847 300 835 306Q824 312 814 318Q804 325 794 336Q785 348 780 360Q776 372 773 390Q770 408 768 420Q767 432 764 450Q761 468 758 480Q755 492 750 508Q744 525 738 538Q732 550 726 561Q720 571 714 581Q708 590 701 601Q695 612 689 625Q684 638 681 655Q679 672 678 690Q677 708 677 714L677 720M0 524Q24 539 33 545Q42 552 51 560Q60 568 68 578Q76 588 82 600Q89 612 94 624Q98 636 103 654Q108 672 110 684Q112 696 114 708L116 720M960 608Q946 624 940 636Q934 648 932 666Q930 684 935 696Q939 708 944 714L949 720M174 0Q204 6 222 7Q240 7 257 4L275 0M389 0Q408 20 414 33Q420 47 421 59Q423 72 420 84Q418 96 411 108Q404 120 396 132Q388 144 385 156Q383 168 389 179Q396 190 408 193Q420 196 436 194Q453 192 466 190Q480 187 498 187Q516 188 528 191Q540 193 552 199Q564 204 576 212Q588 220 598 230Q608 240 616 251Q624 263 630 274Q636 286 642 299Q648 312 653 324Q659 336 664 348Q669 360 673 372Q677 384 681 398Q684 411 685 428Q685 444 682 456Q680 468 673 480Q667 492 658 502Q648 512 636 520Q624 528 612 533Q600 538 588 541Q576 545 563 549Q550 552 535 558Q520 564 523 582Q525 600 532 612Q538 624 545 636Q551 648 556 660Q561 672 564 684Q566 696 566 708L565 720M0 373Q24 396 34 402Q43 408 56 414Q69 420 83 424Q96 428 108 431Q120 434 138 437Q156 440 168 443Q180 445 198 450Q216 454 228 455Q240 457 252 456Q264 455 282 450Q300 445 312 442Q324 438 337 435Q350 432 367 430Q384 428 402 429Q420 431 432 437Q444 443 450 450Q457 456 464 468Q471 480 476 492Q480 504 485 522Q490 540 484 552Q477 564 464 570Q450 576 435 582Q421 588 408 593Q396 598 384 603Q372 608 360 613Q348 619 336 626Q324 634 317 641Q310 648 304 660Q298 672 298 690Q297 708 299 714L301 720M156 129Q144 130 132 134Q120 139 108 147Q96 155 89 162Q83 168 73 180Q64 192 56 204Q49 216 43 228Q38 240 35 252Q32 264 33 282Q33 300 38 312Q42 324 51 335Q60 346 72 353Q84 359 96 362Q108 364 125 362Q142 360 154 354Q166 348 174 342Q181 336 191 324Q201 312 207 300Q214 288 219 276Q223 264 227 252Q230 240 232 222Q234 204 231 188Q228 171 222 161Q216 152 204 143Q192 134 180 131Q168 129 156 129Z"/></g><g fill="#fff" opacity=".28"><circle cx="250" cy="300" r="4"/><circle cx="640" cy="520" r="4"/><circle cx="330" cy="150" r="4"/><circle cx="860" cy="480" r="4"/><circle cx="520" cy="120" r="4"/><circle cx="700" cy="130" r="4"/><circle cx="180" cy="470" r="4"/><circle cx="560" cy="640" r="4"/><circle cx="790" cy="610" r="4"/></g><path d="M352 560L470 470L452 330L590 262L724 330L806 214" fill="none" stroke="#f0cd84" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 9"/><g fill="#141b20" stroke="#f0cd84" stroke-width="3"><circle cx="452" cy="330" r="6"/><circle cx="590" cy="262" r="6"/><circle cx="724" cy="330" r="6"/><circle cx="806" cy="214" r="6"/></g><circle cx="470" cy="470" r="17" fill="#f0cd84" opacity=".18"/><circle cx="470" cy="470" r="8" fill="#f0cd84"/><path transform="translate(352 560) rotate(53)" d="M0-17 12 13 0 6-12 13Z" fill="#fff"/></svg>
  <div class="in"><div class="say">
-  <h1>浮标</h1>
+  <h1><svg viewBox="4.3 4.8 13 15.4" aria-hidden="true"><path d="M9.8 4.8h7.4V10h-5.8v7.4H9.8z" fill="#f0cd84"/><ellipse cx="10.6" cy="17.4" rx="5.45" ry="2.05" fill="none" stroke="#f0cd84" stroke-width="1.4"/></svg>浮标</h1>
   <p class="what">盖在游戏上面的收集助手：指出下一个目标，在小地图上画路径，在大地图上标出没收集的。</p>
-  <p class="pc">在 Windows 电脑上运行。用电脑打开 buoy-shop.pages.dev 下载。</p>
+  <p class="pc">在 Windows 电脑上运行。用电脑打开 <span>buoy-shop.pages.dev</span> 下载。</p>
   <a class="get" href="buoy/0.2.5/buoy-0.2.5-windows-x64.zip" download>下载 Windows 版</a>
-  <p class="of">0.2.5　6.1 MB　<b>完全免费，禁止售卖</b></p>
+  <p class="of">0.2.5 · 6.1 MB · 完全免费，禁止售卖</p>
  </div></div>
 </header>
-<main class="in more">
- <section class="games"><h2>支持的游戏</h2><b>白银之城</b><p><i>测试版</i><em><span>原神</span>、<span>崩坏：星穹铁道</span>、<span>鸣潮</span>、<span>明日方舟：终末地</span>、<span>无限暖暖</span></em></p></section>
- <section>
-  <div class="note"><h2>Windows 拦下它时</h2><p>程序没有数字签名。点「更多信息」→「仍要运行」。</p></div>
-  <div class="note"><h2>第三方工具</h2><p>和游戏官方无关。国服公告禁止使用第三方辅助工具，会不会被处罚，不知道。</p></div>
- </section>
-</main>
-<div class="in"><footer><span>QQ 群 <b>1134761752</b></span><a href="https://github.com/aircoding-inp/buoy">GitHub</a></footer></div>
+<main class="line"><div class="in more">
+ <section class="games"><h2>支持的游戏</h2><p><b><span>白银之城</span></b></p><p>测试版：<span>原神</span>、<span>崩坏：星穹铁道</span>、<span>鸣潮</span>、<span>明日方舟：终末地</span>、<span>无限暖暖</span></p></section>
+ <section><h2>Windows 拦下它时</h2><p>程序没有数字签名。点「更多信息」→「仍要运行」。</p></section>
+ <section><h2>第三方工具</h2><p>和游戏官方无关。国服公告禁止使用第三方辅助工具，会不会被处罚，不知道。</p></section>
+</div></main>
+<div class="line"><footer class="in"><span>QQ 群 1134761752</span><a href="https://github.com/aircoding-inp/buoy">GitHub</a></footer></div>
 </body>
 </html>
